@@ -1,0 +1,4 @@
+interface:
+  display_name: "拓竹打印机操作"
+  short_description: "后台切片、检查实际料槽，按需向拓竹 P2S 下发打印并核对状态"
+  default_prompt: "用 $bambu-print 查看 P2S 正在打印什么，并核对 AMS 中的耗材。"

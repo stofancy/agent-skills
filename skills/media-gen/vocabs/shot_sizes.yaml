@@ -1,0 +1,33 @@
+# Shot sizes — pure facts. AI decides framing per scene.
+- name: extreme_wide
+  cn: 大远景
+  aliases: [establishing, EWS]
+  prompt_fragment: "extreme wide establishing shot, subject small in frame"
+- name: wide
+  cn: 远景/全景
+  aliases: [WS, long shot, full shot]
+  prompt_fragment: "wide shot, full body visible"
+- name: medium
+  cn: 中景
+  aliases: [MS, waist up]
+  prompt_fragment: "medium shot, subject from the waist up"
+- name: medium_close
+  cn: 中近景
+  aliases: [MCU, chest up]
+  prompt_fragment: "medium close-up, chest and head"
+- name: close_up
+  cn: 特写
+  aliases: [CU, face]
+  prompt_fragment: "close-up on the face"
+- name: extreme_close
+  cn: 大特写
+  aliases: [ECU, detail]
+  prompt_fragment: "extreme close-up, eyes and detail filling the frame"
+- name: over_shoulder
+  cn: 过肩
+  aliases: [OTS]
+  prompt_fragment: "over-the-shoulder shot"
+- name: pov
+  cn: 主观视角
+  aliases: [point of view, first person]
+  prompt_fragment: "point-of-view shot, first person"

@@ -1,0 +1,77 @@
+# Benchmark Configuration
+# LLM Model Benchmark Configuration File
+
+# Test model list
+models:
+  - id: bailian/model-name-1
+    name: Model Name 1
+    provider: bailian
+
+  - id: minimax-portal/model-name-2
+    name: Model Name 2
+    provider: minimax-portal
+
+  # Add more models as needed
+
+# Test parameters
+test_params:
+  # Test rounds per difficulty level
+  rounds_per_level: 5
+
+  # Difficulty levels
+  levels:
+    - low       # Low: simple Q&A
+    - medium    # Medium: reasoning/analysis
+    - high      # High: complex generation
+
+  # Concurrency settings
+  concurrency:
+    enabled: true
+    serial_per_model: true
+
+  # Rate limiting delays (seconds)
+  delays:
+    request_delay: 3    # Wait after each API call
+    round_delay: 1      # Wait after each test round
+
+# Model parameters
+model_params:
+  temperature: 0.7
+  # Max tokens by difficulty level
+  max_tokens_by_level:
+    low: 100      # LOW level max 100 tokens
+    medium: 600   # MEDIUM level max 600 tokens
+    high: 2000    # HIGH level max 2000 tokens
+
+# Cache avoidance strategies
+cache_avoidance:
+  random_prefix: true
+  timestamp_injection: true
+  temperature_nonzero: true
+  template_rotation: true
+
+# Abnormal result detection rules
+abnormality_rules:
+  e2e_max_ms: 120000      # e2e > 120 seconds is abnormal
+  tokens_min: 1            # 排除空响应
+
+# Chart styling
+chart:
+  colors:
+    - '#2E86AB'
+    - '#E94F37'
+    - '#28A745'
+    - '#FFC107'
+    - '#6F42C1'
+    - '#17A2B8'
+  figsize: [18, 6]
+  dpi: 150
+  grid_alpha: 0.3
+  font_size: 11
+
+# Output settings
+output:
+  results_dir: results
+  formats:
+    - json
+    - markdown

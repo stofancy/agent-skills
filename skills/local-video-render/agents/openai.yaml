@@ -1,0 +1,4 @@
+interface:
+  display_name: "本地三维视频渲染"
+  short_description: "用本机显卡制作三维动画，低分辨率试镜后渲染视频并逐帧验片"
+  default_prompt: "使用 $local-video-render 在本机建模和渲染，交付可播放的 MP4，说明画面检查结果。"

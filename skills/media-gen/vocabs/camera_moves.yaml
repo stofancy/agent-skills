@@ -1,0 +1,50 @@
+# Camera moves — pure facts. AI decides when to use which.
+# Each: name (snake_case key), cn (中文), aliases, prompt_fragment (drop into a video prompt).
+- name: static
+  cn: 固定镜头
+  aliases: [fixed, locked off, tripod]
+  prompt_fragment: "static locked-off camera"
+- name: dolly_in
+  cn: 推近
+  aliases: [push in, 推镜]
+  prompt_fragment: "slow dolly in toward the subject"
+- name: dolly_out
+  cn: 拉远
+  aliases: [pull back, 拉镜]
+  prompt_fragment: "slow dolly out, revealing the surroundings"
+- name: pan_left
+  cn: 左摇
+  aliases: [pan]
+  prompt_fragment: "smooth pan to the left"
+- name: pan_right
+  cn: 右摇
+  aliases: [pan]
+  prompt_fragment: "smooth pan to the right"
+- name: tilt_up
+  cn: 上摇
+  aliases: [tilt]
+  prompt_fragment: "camera tilts up"
+- name: tilt_down
+  cn: 下摇
+  aliases: [tilt]
+  prompt_fragment: "camera tilts down"
+- name: tracking
+  cn: 跟拍
+  aliases: [follow, 跟随]
+  prompt_fragment: "tracking shot following the subject"
+- name: orbit
+  cn: 环绕
+  aliases: [arc, 环绕镜头]
+  prompt_fragment: "camera orbits around the subject"
+- name: crane_up
+  cn: 升镜
+  aliases: [jib up, boom up]
+  prompt_fragment: "crane shot rising upward"
+- name: handheld
+  cn: 手持
+  aliases: [shaky]
+  prompt_fragment: "handheld camera, subtle natural shake"
+- name: zoom_in
+  cn: 变焦推近
+  aliases: [zoom]
+  prompt_fragment: "optical zoom in"

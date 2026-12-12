@@ -1,0 +1,24 @@
+# Artist / studio style anchors — pure facts, no judgment.
+# Use sparingly and only for style, never to impersonate for deception.
+- name: studio_ghibli
+  cn: 吉卜力
+  prompt_fragment: "Studio Ghibli style, soft painterly backgrounds, warm nostalgic tone"
+- name: pixar
+  cn: 皮克斯
+  prompt_fragment: "Pixar-style 3D, rounded friendly shapes, expressive faces"
+- name: makoto_shinkai
+  cn: 新海诚
+  prompt_fragment: "Makoto Shinkai style, hyper-detailed skies, lens flare, vivid color"
+- name: ukiyo_e
+  cn: 浮世绘
+  prompt_fragment: "ukiyo-e woodblock print, flat color, bold outline"
+- name: art_nouveau
+  cn: 新艺术
+  aliases: [mucha]
+  prompt_fragment: "Art Nouveau, ornate floral borders, flowing lines, gold accents"
+- name: bauhaus
+  cn: 包豪斯
+  prompt_fragment: "Bauhaus, geometric, primary colors, clean functional design"
+- name: cyberpunk
+  cn: 赛博朋克
+  prompt_fragment: "cyberpunk, neon-lit rain, dense signage, high tech low life"

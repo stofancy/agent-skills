@@ -1,0 +1,37 @@
+# Lighting terms — pure facts. AI picks what fits the mood.
+- name: golden_hour
+  cn: 黄金时刻
+  aliases: [sunset light, warm hour]
+  prompt_fragment: "warm golden-hour sunlight, long soft shadows"
+- name: blue_hour
+  cn: 蓝调时刻
+  aliases: [twilight, dusk]
+  prompt_fragment: "cool blue-hour twilight, soft ambient light"
+- name: soft_diffused
+  cn: 柔光
+  aliases: [overcast, softbox]
+  prompt_fragment: "soft diffused light, gentle even illumination"
+- name: hard_light
+  cn: 硬光
+  aliases: [direct sun, harsh]
+  prompt_fragment: "hard directional light, crisp defined shadows"
+- name: rim_light
+  cn: 轮廓光
+  aliases: [backlight, edge light]
+  prompt_fragment: "rim light separating subject from background"
+- name: three_point
+  cn: 三点布光
+  aliases: [studio lighting]
+  prompt_fragment: "studio three-point lighting"
+- name: neon
+  cn: 霓虹
+  aliases: [cyberpunk light]
+  prompt_fragment: "colorful neon lighting, magenta and cyan glow"
+- name: chiaroscuro
+  cn: 明暗对比
+  aliases: [low key, dramatic]
+  prompt_fragment: "dramatic chiaroscuro, deep shadows, single light source"
+- name: volumetric
+  cn: 体积光
+  aliases: [god rays, light shafts]
+  prompt_fragment: "volumetric light, visible god rays through haze"

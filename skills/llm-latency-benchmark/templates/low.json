@@ -1,0 +1,38 @@
+[
+  {
+    "id": "low_1",
+    "name": "简单问答 -1",
+    "description": "基础事实性问题",
+    "messages": [
+      {
+        "role": "user",
+        "content": "请用一句话回答：地球到太阳的平均距离是多少公里？[随机：{{random}}] [时间：{{timestamp}}] **严格控制回答在 50 tokens 以内。**"
+      }
+    ],
+    "expected_tokens": 50
+  },
+  {
+    "id": "low_2",
+    "name": "简单问答 -2",
+    "description": "基础定义问题",
+    "messages": [
+      {
+        "role": "user",
+        "content": "请简要解释什么是光合作用，不超过 50 个字。[随机：{{random}}] [时间：{{timestamp}}] **严格控制回答在 50 tokens 以内。**"
+      }
+    ],
+    "expected_tokens": 50
+  },
+  {
+    "id": "low_3",
+    "name": "简单问答 -3",
+    "description": "基础计算问题",
+    "messages": [
+      {
+        "role": "user",
+        "content": "计算 156 + 287 等于多少？请只回答数字。[随机：{{random}}] [时间：{{timestamp}}] **严格控制回答在 50 tokens 以内。**"
+      }
+    ],
+    "expected_tokens": 50
+  }
+]

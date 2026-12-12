@@ -1,0 +1,4 @@
+interface:
+  display_name: "FDM 3D 打印建模"
+  short_description: "设计易于成形和装配的 FDM 模型，校验几何并交付可编辑源文件"
+  default_prompt: "用 $fdm-model 设计一个尽量免支撑的桌面支架，给出摆放方向、关键尺寸、STL 和可编辑源文件。"

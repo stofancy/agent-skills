@@ -1,0 +1,41 @@
+# Visual styles / mediums — pure facts. AI picks per user intent.
+- name: flat_cartoon
+  cn: 扁平卡通
+  aliases: [flat illustration, vector cartoon]
+  prompt_fragment: "flat cartoon style, clean thick outlines, cel shading"
+- name: chibi_kawaii
+  cn: Q版萌系
+  aliases: [chibi, kawaii, cute mascot]
+  prompt_fragment: "chibi kawaii style, big head, big sparkly eyes, adorable"
+- name: pixel_art
+  cn: 像素风
+  aliases: [8-bit, 16-bit, retro game]
+  prompt_fragment: "pixel art, crisp pixels, limited palette, retro game sprite"
+- name: watercolor
+  cn: 水彩
+  aliases: [aquarelle]
+  prompt_fragment: "soft watercolor painting, gentle color bleed, paper texture"
+- name: anime
+  cn: 日式动漫
+  aliases: [manga, cel anime]
+  prompt_fragment: "anime style, clean linework, cel shading, expressive eyes"
+- name: photorealistic
+  cn: 写实
+  aliases: [realistic, photo]
+  prompt_fragment: "photorealistic, high detail, natural lighting, DSLR photo"
+- name: cinematic
+  cn: 电影感
+  aliases: [filmic, movie still]
+  prompt_fragment: "cinematic, film grain, shallow depth of field, color grade"
+- name: 3d_render
+  cn: 3D渲染
+  aliases: [CGI, pixar style, octane]
+  prompt_fragment: "3D rendered, soft global illumination, subsurface scattering"
+- name: line_art
+  cn: 线稿
+  aliases: [ink, sketch]
+  prompt_fragment: "clean line art, black ink on white, minimal shading"
+- name: oil_painting
+  cn: 油画
+  aliases: [classical painting]
+  prompt_fragment: "oil painting, visible brush strokes, rich impasto texture"

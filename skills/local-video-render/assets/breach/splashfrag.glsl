@@ -1,0 +1,33 @@
+in vec3 W;
+in vec4 param;
+in vec2 radial;
+in float dt;
+out vec4 frag;
+void main(){
+    vec2 p=param.xy;
+    float top=param.z,v=param.w;
+    float strength=sn(.0,.145,dt)*sn(.0,.4,top)*sn(-.42,.11,W.y);
+    float fade=sn(.18,1.44,dt);
+    vec2 uv=vec2(p.x*2.,p.y*2.-dt*.3);
+    vec2 uv2=uv+vec2(n(uv*1.73),n(uv*1.85+.9))*.36;
+    float streak=fbm(uv2*vec2(2.8,1.75));
+    float cells=fbm(uv2*vec2(9.,6.));
+    float beads=fbm(uv*vec2(28.,14.));
+    float variation=streak*.47+cells*.34+beads*.19;
+    float holes=sn(.33,.64,variation+.27*(1.-v)-.24*fade);
+    float alpha=strength*holes*sn(.97,.45,v);
+    if(alpha<.005)discard;
+    vec3 N=normalize(cross(dFdx(W),dFdy(W)));
+    vec3 E=normalize(cam-W);
+    float l=abs(dot(N,sun));
+    float depth=sn(-.18,2.5,W.y);
+    float light=.18+depth*.54+.22*l+.26*sn(.23,.76,variation);
+    float backlight=pow(max(0.,dot(-E,sun)),12.);
+    vec3 water=mix(vec3(.025,.165,.217),vec3(.508,.725,.776),sn(.28,.64,variation));
+    float aerated=sn(.37,.67,cells*.49+beads*.51+depth*.16);
+    vec3 color=mix(water,vec3(.96,1.11,1.19),aerated);
+    color*=light;
+    color+=gold*(backlight*depth*(.46+beads*.47)+.09*backlight);
+    color+=gold*pow(max(.0,dot(reflect(-E,N),sun)),43.)*3.;
+    frag=vec4(color,alpha*.61);
+}

@@ -1,0 +1,48 @@
+# 文章转视频 blueprint 范例(~30s 竖屏抖音)
+# 这是给 AI 看的规划形态 + 给 assemble.py 吃的 manifest 形态的对照。
+# 流程详见 references/article-to-video.md。AI 规划分镜,mmx 逐镜生成,assemble.py 拼接。
+
+# ── 第一部分:AI 的分镜规划(人看/确认用,不喂脚本)──
+title: 秋天公园里的老人(温柔是一种责任)
+platform: douyin            # 竖屏 9:16
+consistency: L4-subject     # 老人出现在多镜 → 用同一张 anchor 喂 --subject-image
+anchor_image: frames/oldman_ref.jpg   # 先出的干净正脸图
+style: >
+  cinematic, warm golden autumn morning light, misty tree-lined park,
+  falling ginkgo leaves, soft bokeh, muted amber palette, gentle film grain,
+  shallow depth of field, tender nostalgic mood, vertical 9:16
+
+shots:
+  - id: s01
+    line: 秋天来了,银杏叶黄了。
+    prompt: "Empty park path at dawn, tall trees with bright yellow leaves, leaves drifting down slowly, slow push-in, no people."
+    consistency: none        # 空镜,不需要锁脸
+  - id: s02
+    line: 清晨的公园里,一位老人坐在长椅上喂鸽子。
+    prompt: "An elderly man in a warm coat sits on a wrought-iron bench, gently tossing crumbs to pigeons at his feet, subtle calm motion."
+    consistency: subject     # --subject-image anchor
+  - id: s03
+    line: 有人问他为什么,他笑着说:它们等我,我就不能不来。
+    prompt: "Close view of the same elderly man smiling warmly, looking down at the pigeons, soft morning light on his face."
+    consistency: subject
+  - id: s04
+    line: 简单的约定,坚持了十年。有时候,温柔就是一种责任。
+    prompt: "Wide pull-back, the elderly man small on his bench under golden trees, leaves falling, quiet and tender, slow camera pull-back."
+    consistency: subject
+
+# ── 第二部分:assemble.py 的 manifest(脚本吃这个)──
+# 逐镜用 mmx 生成到 clips/ 后,把下面这段单独存成 manifest.yaml 跑:
+#   python scripts/assemble.py manifest.yaml
+manifest:
+  clips:
+    - clips/s01.mp4
+    - clips/s02.mp4
+    - clips/s03.mp4
+    - clips/s04.mp4
+  crossfade: 0.5
+  narration: narration/full.mp3   # mmx speech --subtitles 生成,时长驱动全片
+  music: music/bgm.mp3            # mmx music --instrumental
+  music_volume: 0.18
+  subtitles: out/subs.srt         # 用 speech --subtitles 的真实时间轴,别眼估
+  size: 720x1280
+  out: out/final.mp4

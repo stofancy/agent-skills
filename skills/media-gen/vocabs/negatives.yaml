@@ -1,0 +1,33 @@
+# Common negative-prompt terms & video-fragile words. Pure facts.
+# Images: pass as negative prompt where the model supports it, or steer away in prompt.
+# Video: these tend to break Hailuo/most T2V; avoid asking for them.
+image_defects:
+  - name: extra_fingers
+    cn: 多指/畸形手
+    terms: [extra fingers, mutated hands, malformed hands, fused fingers]
+  - name: face_distort
+    cn: 脸崩
+    terms: [distorted face, asymmetric eyes, deformed face]
+  - name: text_garble
+    cn: 文字乱码
+    terms: [garbled text, misspelled text, gibberish letters]
+  - name: low_quality
+    cn: 低质
+    terms: [blurry, low resolution, jpeg artifacts, watermark, signature]
+  - name: bad_anatomy
+    cn: 结构错误
+    terms: [bad anatomy, extra limbs, missing limbs, disproportionate]
+video_fragile:
+  # Asking for these in a video prompt often causes morphing / flicker.
+  - name: exact_finger_count
+    cn: 精确手指动作
+    note: "复杂手部动作(数手指/精细手势)易崩,避免特写手部精细动作"
+  - name: perfect_symmetry
+    cn: 完美对称
+    note: "symmetrical/perfectly balanced 会导致跨帧抖动"
+  - name: rapid_complex_motion
+    cn: 快速复杂运动
+    note: "过快或多主体交错运动易糊,拆成慢镜或分镜"
+  - name: contradictory
+    cn: 自相矛盾描述
+    note: "同时要求静止又要求快速运动这类矛盾描述会乱"

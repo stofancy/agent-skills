@@ -1,0 +1,75 @@
+in vec3 W,N;
+in vec4 A;
+in float bump;
+out vec4 frag;
+void main(){
+    if((mode==1&&W.y>.5)||(mode==2&&W.y<-.2))discard;
+    float s=A.x,v=A.y,theta=2.*pi*v,h=cos(theta),z=sin(theta);
+    vec3 V=normalize(cam-W);
+    vec3 normal=normalize(N);
+    if(dot(V,normal)<0.)normal*=-1.;
+    bool body=A.z<.5;
+    vec3 p=body?vec3(14.3*s,h*1.4,z*1.4):vec3(4.5*s,h*.63,z*.19)+A.w*7.;
+    float clouds=.54*n3(p*2.8)+.28*n3(p*6.81)+.18*n3(p*15.);
+    float fleck=n3(p*53.);
+    float detail=n3(p*136.);
+    float scuff=n3(p*vec3(4.,56.,56.)+clouds);
+    float irregular=.576*clouds+.19*fleck+.234*scuff-.5;
+    float joint=body?exp(-sq((s-.337)/.056)-sq((h+.267)/.34)):0.;
+    float seam=0.,throat=0.,ridge=0.,pale=0.,eyelid=0.,pupil=0.,cornea=0.;
+    if(body){
+        float d=h-(.22-.45*sn(0.,.258,s));
+        float r=abs(v-.5)*2.*pi;
+        seam=(1.-sn(.015,.072,abs(d)))*(1.-sn(.235,.263,s));
+        throat=sn(.05,.36,-d)*(1.-sn(.43,.58+irregular*.16,s));
+        float f=(v-.5)*2.*pi*39.+2.*sin((v-.5)*2.*pi)*sn(.26,.6,s);
+        ridge=pow(.5+.5*cos(f),5.)*throat;
+        float mask=-d-.18-.83*sn(.39,.68,s)-.23*sin(27.*s);
+        pale=sn(.34,.82,mask+irregular*2.15)*.77*sn(.0,.11,s);
+        pale+=.16*throat;
+        pale+=.53*sn(.36,.64,bump)*sn(.37,.68,fleck);
+        pale+=.35*sn(.27,.46,h)*sn(.5,.81,s)*sn(.62,.91,scuff);
+        vec2 eye=vec2((s-.265)*14.5,(h+.178)*1.39);
+        float dist=length(eye*vec2(.75,1.));
+        eyelid=sn(.127,.034,dist);
+        pupil=sn(.048,.034,dist);
+        cornea=sn(.021,.002,length(eye-vec2(-.013,.016)));
+        pale*=(1.-eyelid)*(1.-.95*sn(.17,.68,joint));
+    }else if(A.z<1.5){
+        pale=sn(.016,.22,s+.235*z+.58*irregular-.106)*sn(.06,.23,s)*sn(-1.04,-.79,h+irregular);
+        pale=max(pale,.68*sn(.76,.99,s+irregular));
+    }else if(A.z<2.5)pale=.8*sn(-.68,-.81,z+irregular*1.75);
+    vec3 coal=vec3(.029,.045,.057)*(1.+1.63*irregular+.33*(detail-.5));
+    vec3 ivory=vec3(.56,.581,.55)*(.77+irregular*1.38);
+    vec3 albedo=mix(coal,ivory,sat(pale));
+    float scars=sn(.771,.846,scuff)*sn(.45,.73,clouds);
+    albedo+=vec3(.115,.112,.096)*scars;
+    albedo*=1.-ridge*.62;
+    albedo=mix(albedo,vec3(.005,.005,.004),max(eyelid*.9,seam));
+    vec3 grain=vec3(n3(p*37.),n3(p*33.+8.7),n3(p*59.))-.5;
+    normal=normalize(normal+grain*.135+.035*(vec3(detail,fleck,scuff)-.5));
+    float nl=dot(sun,normal),nv=sat(dot(V,normal));
+    vec3 R=reflect(-V,normal);
+    float fr=.032+.79*pow(1.-nv,4.4);
+    float spec=max(0.,dot(R,sun));
+    float bands=n3(p*vec3(11.,34.,34.)+4.*clouds);
+    float wet=sn(.35,.8,bands*.63+fleck*.37);
+    fr*=.87+.87*wet;
+    vec3 ambient=mix(vec3(.12,.253,.30),vec3(.715,.90,1.16),.5+.5*normal.y);
+    vec3 c=albedo*(ambient+gold*max(nl,0.)*3.6);
+    vec3 env=mix(vec3(.035,.106,.14),baseSky(R),sn(-.21,.16,R.y));
+    c+=fr*(env+gold*(4.8*pow(spec,56.)+41.*pow(spec,730.)))*(1.-ridge*.68);
+    float run=sn(.63,.89,n3(p*vec3(39.,7.,7.)+scuff*.73));
+    c+=run*vec3(.085,.124,.15)*(.12+.88*sn(-.29,.46,normal.y));
+    c+=gold*pow(1.-nv,3.7)*sn(-.18,.53,nl)*.64;
+    c*=1.-.85*seam;
+    c*=1.-.56*joint;
+    if(A.z>.5&&A.z<1.5){
+        c*=.46+.54*sn(.055,.218,s);
+        c+=vec3(.036,.075,.099)*sn(.56,.96,s)*sn(.14,.87,h);
+    }
+    c=mix(c,vec3(.0017,.0038,.005),pupil)+cornea*1.45;
+    c=mix(c,vec3(.22,.373,.45),.012);
+    if(mode==1)frag=vec4(c,sat(1.+W.y/11.));
+    else frag=vec4(c,1.);
+}

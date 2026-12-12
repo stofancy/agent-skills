@@ -1,24 +1,30 @@
 # Agent Skills
 
-一组可移植的 Agent Skill，覆盖代码评审交付、部署预检、Lark 消息发送、网页研究与多代理任务编排。
+按需安装的个人技能集。点击技能名可查看使用说明和依赖。
 
-## 收录范围
-
-本仓库只包含本机未登记外部来源、且经发布前脱敏审查的自建 Skill：
-
-- `code-review-flow`：代码评审流程——先冷启动理解 PR（需求对应、变更地图、为什么、边界与风险），再产出带证据与置信度的结论，最后按需把结论交付给作者；HTML/PNG 是可选载体。
-- `deploy-preflight`：通用发布预检、SSH 排障、备份流式验证与可逆生产 smoke。
-- `feishu-im-send`：Lark 消息的内容闸门、不可变发送计划、dry-run 与确认保护。
-- `results-first-persona`：结论优先、保留行动信息的协作沟通风格。
-- `searxng-web-read`、`searxng-web-search`、`searxng-web-research`、`searxng-web-source-evaluation`：基于 SearXNG CLI 的检索、阅读、研究与来源评估流程。
-- `skill-governance`：Skill 的职责、触发、引用和执行边界审查。
-- `team-lead`：在用户明确要求团队协作时，管理任务图、受控 fan-out、验收和熔断。
-
-官方、第三方和有专有许可的已安装 Skill 不在本仓库中，也没有被改为 MIT。
+| 技能 | 用途 |
+| --- | --- |
+| [fdm-model](skills/fdm-model/SKILL.md) | 设计适合 FDM 打印的零件，检查悬空、装配公差和 STL 网格。附 Blender 脚本。 |
+| [bambu-print](skills/bambu-print/SKILL.md) | 用 Windows 版 Bambu Studio 为拓竹 P2S 切片。设备查询和打印另需 Ubuntu WSL 与 [bambuprint](https://github.com/stofancy/bambuprint/tree/fix/ams-filament-id-tiebreak)。 |
+| [local-video-render](skills/local-video-render/SKILL.md) | 在本地渲染三维动画，编码并检查 MP4。附 ModernGL 鲸跃示例。 |
+| [media-gen](skills/media-gen/SKILL.md) | 用 LiteLLM 或 MiniMax 生成素材，用 FFmpeg 和 Python 处理透明背景、循环和多镜头拼接。 |
+| [tech-doc-writing](skills/tech-doc-writing/SKILL.md) | 撰写或评审技术文档，核对事实、梳理结构，并从目标读者的角度检查可读性。 |
+| [code-review-flow](skills/code-review-flow/SKILL.md) | 梳理 PR 的变更和风险，给出有证据的评审意见，可导出 HTML 或 PNG。 |
+| [deploy-preflight](skills/deploy-preflight/SKILL.md) | 检查部署条件、SSH 连接和备份，规划可回退的上线验证。 |
+| [llm-latency-benchmark](skills/llm-latency-benchmark/SKILL.md) | 用相同题集比较模型的首个响应片段延迟、生成速度和总耗时，输出图表与报告。 |
+| [zcode-session-rename](skills/zcode-session-rename/SKILL.md) | 按会话 ID 修改 Linux 版 ZCode 3.16.3 的本地会话标题，支持预演。 |
+| [feishu-im-send](skills/feishu-im-send/SKILL.md) | 用 Lark CLI 预览消息、核对身份和收件人，经确认后发送。 |
+| [results-first-persona](skills/results-first-persona/SKILL.md) | 撰写结论在前、行动明确的协作消息。 |
+| [searxng-web-search](skills/searxng-web-search/SKILL.md) | 通过 SearXNG CLI 搜索网页，选择引擎、翻页和去重。 |
+| [searxng-web-read](skills/searxng-web-read/SKILL.md) | 提取公开网页的可读正文。 |
+| [searxng-web-source-evaluation](skills/searxng-web-source-evaluation/SKILL.md) | 检查来源权威性、时效性和证据质量。 |
+| [searxng-web-research](skills/searxng-web-research/SKILL.md) | 组合多次检索，交叉核对不同来源并撰写带引用的调研结果。 |
+| [skill-governance](skills/skill-governance/SKILL.md) | 审查技能的职责、触发条件、引用和执行权限。 |
+| [team-lead](skills/team-lead/SKILL.md) | 在明确要求多代理协作时，拆分任务、分配工作和验收结果。 |
 
 ## 安装
 
-按所用 Agent 平台的 Skill 安装规范，将所需目录复制或链接到该平台的 Skills 目录。每个 Skill 的 `SKILL.md` 是入口；只加载任务需要的引用文件与脚本。
+将 `skills/` 下需要的整个目录复制或链接到所用工具的技能目录。例如，安装 `fdm-model` 时，保留同目录下的 `SKILL.md`、`references/`、`agents/` 和 `scripts/`。
 
 ## 配置与安全
 
@@ -32,4 +38,4 @@
 
 本仓库中原创内容采用 [MIT License](LICENSE)。外部工具、服务和品牌名称归其各自权利人所有。
 
-`code-review-report` 内嵌 Noto Sans SC 子集（常用汉字，© 2014-2021 Adobe，SIL Open Font License 1.1），许可全文见 `skills/code-review-report/assets/OFL.txt`。
+`code-review-flow` 内嵌 Noto Sans SC 子集（常用汉字，© 2014-2021 Adobe，SIL Open Font License 1.1），许可全文见 [OFL.txt](skills/code-review-flow/assets/OFL.txt)。

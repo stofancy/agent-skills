@@ -1,0 +1,38 @@
+[
+  {
+    "id": "medium_1",
+    "name": "推理分析 -1",
+    "description": "逻辑推理问题",
+    "messages": [
+      {
+        "role": "user",
+        "content": "如果所有 A 都是 B，所有 B 都是 C，那么可以得出什么结论？请用三段论的形式回答，并给出一个具体例子。[随机：{{random}}] [时间：{{timestamp}}] **严格控制回答在 400 tokens 以内。**"
+      }
+    ],
+    "expected_tokens": 400
+  },
+  {
+    "id": "medium_2",
+    "name": "推理分析 -2",
+    "description": "数据分析问题",
+    "messages": [
+      {
+        "role": "user",
+        "content": "某公司 2024 年 Q1 收入 100 万，Q2 收入 120 万，Q3 收入 90 万，Q4 收入 150 万。请分析其收入趋势，并预测 2025 年 Q1 可能的收入范围。给出你的推理过程。[随机：{{random}}] [时间：{{timestamp}}] **严格控制回答在 400 tokens 以内。**"
+      }
+    ],
+    "expected_tokens": 400
+  },
+  {
+    "id": "medium_3",
+    "name": "推理分析 -3",
+    "description": "问题诊断问题",
+    "messages": [
+      {
+        "role": "user",
+        "content": "一个 Web 应用突然变慢，可能的原因有哪些？请按可能性从高到低列出至少 5 个原因，并说明如何验证每个原因。[随机：{{random}}] [时间：{{timestamp}}] **严格控制回答在 400 tokens 以内。**"
+      }
+    ],
+    "expected_tokens": 400
+  }
+]

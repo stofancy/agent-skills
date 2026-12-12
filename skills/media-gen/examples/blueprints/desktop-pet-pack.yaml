@@ -1,0 +1,35 @@
+# 桌宠包 blueprint 范例(透明 + 循环)
+# 一个角色 + 几个 idle 动作,每个都要透明背景 + 无缝循环。
+# 没有拼接(桌宠是独立循环片段),动画透明走 mate_video.py(AI 抠像,内置循环)。
+
+title: 橙狐桌宠包
+consistency: L3-firstframe   # 先出一张 anchor 底图,每个动作用它做 --first-frame
+
+# 步骤 1:出 anchor 底图(方形,纯背景便于抠透明)
+anchor:
+  prompt: "Cute chibi cartoon fox mascot, kawaii sticker style, orange fur, big sparkly eyes, full-body sitting pose, thick outline, flat cel shading, centered, plain solid white background."
+  cmd: "mmx image generate --region cn --aspect-ratio 1:1 --prompt '<above>' --out output/fox/anchor.jpg"
+
+# 步骤 2:逐个动作生成(用 anchor 做首帧锁角色)
+actions:
+  - id: idle
+    prompt: "The fox blinks slowly, ears twitch, tail sways gently, subtle breathing. Very gentle looping motion. Static camera, plain background unchanged."
+  - id: wave
+    prompt: "The fox raises one paw and waves cheerfully, then lowers it, looping. Static camera, plain background unchanged."
+  - id: sleep
+    prompt: "The fox curls up, eyes close, a small 'Z' floats up and fades, slow breathing, looping. Static camera, plain background unchanged."
+  # 每个:mmx video generate --region cn --first-frame output/fox/anchor.jpg --prompt '<above>' --download output/fox/<id>.mp4
+
+# 步骤 3:后处理(mmx 做不了,脚本干)
+# 动画透明一步到位:mate_video.py 逐帧 AI 抠像 + 内置 alpha 安全循环,输出 webm + webp。
+post:
+  # 抠像 + 无缝循环 + 双格式,一条命令。--loop 用 numpy 混合(alpha 安全,不走 xfade)。
+  - "python scripts/mate_video.py output/fox/idle.mp4 --out output/fox/idle.webm --loop 0.4 --webp output/fox/idle.webp"
+  # 其余动作同理;非卡通主体加 --model u2net
+
+notes: >
+  动画透明用 mate_video.py(rembg + isnet-anime),任意背景、不需要绿幕、不怕撞色,
+  比旧的 chroma-key(transparent.py)干净得多。mmx 出图/视频背景随意,不用刻意要绿幕。
+  循环动作幅度要小,首尾差异越小,--loop 交叉混合越不易察觉。
+  验证 webm 透明时记得给 ffmpeg 输入加 -c:v libvpx-vp9,否则默认解码器会吞掉 alpha。
+  静态桌宠图/贴纸直接走 LiteLLM gpt-image-2 出透明 PNG(见 SKILL.md),不用抠。
